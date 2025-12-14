@@ -1,0 +1,46 @@
+<!-- books/templates/books/book_detail.html (completed) -->
+{% extends 'base.html' %}
+
+{% block title %}{{ book.title }} - Bookstore{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card">
+            <div class="card-body">
+                <h1 class="card-title">{{ book.title }}</h1>
+                <h5 class="text-muted">by {{ book.author }}</h5>
+
+                <hr>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <strong>Year Published:</strong> {{ book.year }}
+                    </div>
+                    <div class="col-md-6">
+                        <strong>Rating:</strong> {{ book.rating }}/5.0
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <strong>Description:</strong>
+                    <p>{{ book.description }}</p>
+                </div>
+
+                <div class="text-muted mb-3">
+                    <small>Posted by {{ book.posted_by.username }} on {{ book.created_at|date:"F d, Y" }}</small>
+                </div>
+
+                {% if user == book.posted_by %}
+                    <div class="btn-group" role="group">
+                        <a href="{% url 'edit_book' book.pk %}" class="btn btn-warning">Edit</a>
+                        <a href="{% url 'delete_book' book.pk %}" class="btn btn-danger">Delete</a>
+                    </div>
+                {% endif %}
+
+                <a href="{% url 'home' %}" class="btn btn-secondary">Back to List</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
